@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in LetzIt</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px; line-height: 1.6; color: #222; text-align: center; }
+  h1 { font-size: 1.8em; }
+  a.store { display: inline-block; margin: 8px; color: #0b6e4f; font-weight: 600; }
+  p.muted { color: #666; }
+</style>
+</head>
+<body>
+<h1>Open this in LetzIt</h1>
+<p id="intro">If the app didn't open automatically, install it and try the link again:</p>
+<p>
+  <a class="store" id="ios" href="https://apps.apple.com/app/id6779697151">App Store</a>
+  <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.manhazito.letzit">Google Play</a>
+</p>
+<p class="muted" id="fallback"></p>
+<script>
+  // Share URLs look like /docs/letzit/share/<token>. If this is one, nudge the
+  // installed app via the custom scheme; otherwise show a generic not-found note.
+  var parts = location.pathname.split('/').filter(Boolean);
+  var shareIndex = parts.indexOf('share');
+  var token = shareIndex >= 0 ? parts[shareIndex + 1] : null;
+  if (token) {
+    location.href = 'letzit://share/' + token;
+  } else {
+    document.getElementById('intro').textContent = 'Page not found.';
+    document.getElementById('fallback').innerHTML =
+      'Go to the <a href="/docs/letzit/privacy-policy.html">privacy policy</a>.';
+  }
+</script>
+</body>
+</html>
